@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonne fête Papa ❤️</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffe9c9);
+    text-align: center;
+    padding: 40px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1 {
+    color: #ff4f81;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    background: #ff7aa2;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+#messageFinal {
+    font-size: 20px;
+    color: #ff4f81;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="page1">
+    <h1>❤️ Bonne fête Papa ❤️</h1>
+    <p>Bienvenue sur le site officiel du meilleur papa du monde.</p>
+    <button onclick="suivant('page1','page2')">Commencer le test</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+    <h1>Question 1 😌</h1>
+    <h2>Est-ce que je suis ta fille préférée ? ❤️</h2>
+
+    <button onclick="suivant('page2','page3')">Oui bien sûr ❤️</button>
+    <button id="non">Non</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="hidden">
+    <h1>Question 2 😎</h1>
+    <p>Qui est le meilleur papa du monde ?</p>
+
+    <button onclick="suivant('page3','page4')">Toi</button>
+    <button onclick="suivant('page3','page4')">Papa</button>
+    <button onclick="suivant('page3','page4')">Mon père</button>
+    <button onclick="suivant('page3','page4')">Le monsieur qui lit cette page</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="hidden">
+    <h1>Question 3 🥰</h1>
+    <p>À quel point tu m'aimes ?</p>
+
+    <button onclick="fin()">Beaucoup</button>
+    <button onclick="fin()">Énormément</button>
+    <button onclick="fin()">À l'infini</button>
+    <button onclick="fin()">Plus que le cannabis</button>
+</div>
+
+<!-- PAGE FINALE -->
+<div id="pageFinale" class="hidden">
+    <h1>🏆 Résultat du test 🏆</h1>
+
+    <p id="messageFinal">
+        Félicitations !<br><br>
+        Tu es officiellement le meilleur papa du monde ❤️<br><br>
+        Merci pour tout ce que tu fais pour moi.<br>
+        Je ne te le dis peut-être pas assez souvent,<br>
+        mais je t'aime très fort. 🥰<br><br>
+        Bonne fête des pères ❤️
+    </p>
+</div>
+
+</div>
+
+<script>
+// changer de page
+function suivant(actuelle, suivante) {
+    document.getElementById(actuelle).classList.add("hidden");
+    document.getElementById(suivante).classList.remove("hidden");
+}
+
+// fin du test
+function fin() {
+    document.getElementById("page4").classList.add("hidden");
+    document.getElementById("pageFinale").classList.remove("hidden");
+}
+
+// bouton NON qui fuit
+const boutonNon = document.getElementById("non");
+
+boutonNon.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    boutonNon.style.position = "absolute";
+    boutonNon.style.left = x + "px";
+    boutonNon.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
